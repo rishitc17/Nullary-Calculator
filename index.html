@@ -1,90 +1,84 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nullary Calculator — A Proposed Framework for Division by Zero</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Nullary Calculator — A Proposed Framework for Division by Zero</title>
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+        <div id="app">
+            <!-- Header -->
+            <header class="header">
+                <h1>Nullary Calculator</h1>
+                <p class="subtitle">
+                    Symbolic math engine where <span class="eta-symbol">&eta; = 1/0</span>
+                    &nbsp;&middot;&nbsp; Based on the Nullary number system
+                </p>
+            </header>
 
-<div id="app">
+            <!-- Scrollable History -->
+            <div id="history">
+                <!-- Welcome message (removed when first expression is evaluated) -->
+                <div class="welcome" id="welcome">
+                    <div class="welcome-title">
+                        Axiomatic Calculator with <span style="color: var(--purple)">&eta;</span>
+                    </div>
+                    Type expressions and press <kbd>Enter</kbd> to evaluate.<br />
+                    <kbd>&uarr;</kbd> to recall the previous input.<br /><br />
+                    <strong style="color: var(--text-secondary)">Try these examples:</strong><br />
+                    <span class="example" onclick="loadExample('eta * 0')">eta * 0</span>
+                    &nbsp;&middot;&nbsp;
+                    <span class="example" onclick="loadExample('5 / 0')">5 / 0</span>
+                    &nbsp;&middot;&nbsp;
+                    <span class="example" onclick="loadExample('0 / 0')">0 / 0</span>
+                    &nbsp;&middot;&nbsp;
+                    <span class="example" onclick="loadExample('eta ^ 2')">eta ^ 2</span><br />
+                    <span class="example" onclick="loadExample('(2eta) + (3eta)')">(2eta) + (3eta)</span>
+                    &nbsp;&middot;&nbsp;
+                    <span class="example" onclick="loadExample('(2eta) * (3eta)')">(2eta) * (3eta)</span>
+                    &nbsp;&middot;&nbsp;
+                    <span class="example" onclick="loadExample('3 / eta')">3 / eta</span>
+                    &nbsp;&middot;&nbsp;
+                    <span class="example" onclick="loadExample('eta / eta')">eta / eta</span><br />
+                    <span class="example" onclick="loadExample('eta / 0')">eta / 0</span>
+                    &nbsp;&middot;&nbsp;
+                    <span class="example" onclick="loadExample('0 / eta')">0 / eta</span>
+                    &nbsp;&middot;&nbsp;
+                    <span class="example" onclick="loadExample('(3eta) / 5')">(3eta) / 5</span>
+                    &nbsp;&middot;&nbsp;
+                    <span class="example" onclick="loadExample('(3eta) / (5eta)')">(3eta) / (5eta)</span><br />
+                    <span class="example" onclick="loadExample('(2eta)^3')">(2eta)^3</span>
+                    &nbsp;&middot;&nbsp;
+                    <span class="example" onclick="loadExample('sqrt(4)')">sqrt(4)</span>
+                    &nbsp;&middot;&nbsp;
+                    <span class="example" onclick="loadExample('(1+2i) * eta')">(1+2i) * eta</span>
+                    &nbsp;&middot;&nbsp;
+                    <span class="example" onclick="loadExample('eta / i')">eta / i</span>
+                </div>
+            </div>
 
-  <!-- Header -->
-  <header class="header">
-    <h1>Nullary Calculator</h1>
-    <p class="subtitle">
-      Symbolic math engine where <span class="eta-symbol">&eta; = 1/0</span>
-      &nbsp;&middot;&nbsp; Based on the Nullary number system
-    </p>
-  </header>
+            <!-- Input Area (fixed at bottom) -->
+            <div id="input-area"></div>
+        </div>
 
-  <!-- Scrollable History -->
-  <div id="history">
+        <!-- Scripts (order matters: engine → parser → renderer → ui) -->
+        <script src="engine.js"></script>
+        <script src="parser.js"></script>
+        <script src="renderer.js"></script>
+        <script src="ui.js"></script>
 
-    <!-- Welcome message (removed when first expression is evaluated) -->
-    <div class="welcome" id="welcome">
-      <div class="welcome-title">
-        Axiomatic Calculator with <span style="color:var(--purple)">&eta;</span>
-      </div>
-      Type expressions and press <kbd>Enter</kbd> to evaluate.<br>
-      <kbd>&uarr;</kbd> to recall the previous input.<br><br>
-      <strong style="color:var(--text-secondary)">Try these examples:</strong><br>
-      <span class="example" onclick="loadExample('eta * 0')">eta * 0</span>
-      &nbsp;&middot;&nbsp;
-      <span class="example" onclick="loadExample('5 / 0')">5 / 0</span>
-      &nbsp;&middot;&nbsp;
-      <span class="example" onclick="loadExample('0 / 0')">0 / 0</span>
-      &nbsp;&middot;&nbsp;
-      <span class="example" onclick="loadExample('eta ^ 2')">eta ^ 2</span><br>
-      <span class="example" onclick="loadExample('(2eta) + (3eta)')">(2eta) + (3eta)</span>
-      &nbsp;&middot;&nbsp;
-      <span class="example" onclick="loadExample('(2eta) * (3eta)')">(2eta) * (3eta)</span>
-      &nbsp;&middot;&nbsp;
-      <span class="example" onclick="loadExample('3 / eta')">3 / eta</span>
-      &nbsp;&middot;&nbsp;
-      <span class="example" onclick="loadExample('eta / eta')">eta / eta</span><br>
-      <span class="example" onclick="loadExample('eta / 0')">eta / 0</span>
-      &nbsp;&middot;&nbsp;
-      <span class="example" onclick="loadExample('0 / eta')">0 / eta</span>
-      &nbsp;&middot;&nbsp;
-      <span class="example" onclick="loadExample('(3eta) / 5')">(3eta) / 5</span>
-      &nbsp;&middot;&nbsp;
-      <span class="example" onclick="loadExample('(3eta) / (5eta)')">(3eta) / (5eta)</span><br>
-      <span class="example" onclick="loadExample('(2eta)^3')">(2eta)^3</span>
-      &nbsp;&middot;&nbsp;
-      <span class="example" onclick="loadExample('sqrt(4)')">sqrt(4)</span>
-      &nbsp;&middot;&nbsp;
-      <span class="example" onclick="loadExample('(1+2i) * eta')">(1+2i) * eta</span>
-      &nbsp;&middot;&nbsp;
-      <span class="example" onclick="loadExample('eta / i')">eta / i</span>
-    </div>
-
-  </div>
-
-  <!-- Input Area (fixed at bottom) -->
-  <div id="input-area"></div>
-
-</div>
-
-<!-- Scripts (order matters: engine → parser → renderer → ui) -->
-<script src="engine.js"></script>
-<script src="parser.js"></script>
-<script src="renderer.js"></script>
-<script src="ui.js"></script>
-
-<!-- Helper: load example into input -->
-<script>
-  function loadExample(expr) {
-    const input = document.getElementById('main-input');
-    if (input) {
-      input.value = expr;
-      input.focus();
-      // Trigger live preview update
-      input.dispatchEvent(new Event('input'));
-    }
-  }
-</script>
-
-</body>
+        <!-- Helper: load example into input -->
+        <script>
+            function loadExample(expr) {
+                const input = document.getElementById('main-input');
+                if (input) {
+                    input.value = expr;
+                    input.focus();
+                    // Trigger live preview update
+                    input.dispatchEvent(new Event('input'));
+                }
+            }
+        </script>
+    </body>
 </html>
